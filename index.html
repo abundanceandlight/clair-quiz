@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which clair is strongest in you?</title>
+<meta name="claude:search" content="A 16-question multiple-choice quiz that scores clairvoyance, clairsentience, claircognizance and clairaudience. You answer one question at a time and get a ranked result with a description and practice ideas for your strongest sense. A psychic abilities or intuition type quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#e9ebf7;--card:#fff;--ink:#1d1b45;--soft:#565479;--line:#c5c6e0;--c0:#6b4fd8;--c1:#c2416b;--c2:#9a6a00;--c3:#0f7c86}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131232;--card:#1e1c46;--ink:#eeecff;--soft:#b3b0da;--line:#3b3970;--c0:#a58cff;--c1:#ff85ab;--c2:#f0bd4f;--c3:#4fd0d9}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131232;--card:#1e1c46;--ink:#eeecff;--soft:#b3b0da;--line:#3b3970;--c0:#a58cff;--c1:#ff85ab;--c2:#f0bd4f;--c3:#4fd0d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif}
+main{max-width:36rem;margin:0 auto;padding:2.5rem 1.25rem}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .75rem}
+h1{font-size:2.6rem}h2{font-size:1.6rem}h3{font-size:1.25rem}
+p{margin:0 0 1rem}.soft{color:var(--soft)}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:1.5rem;padding:.9rem 1.2rem;margin-bottom:.7rem}
+.opt:hover,.opt[aria-pressed="true"]{border-color:var(--c0)}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:2rem;padding:.8rem 1.6rem;font-weight:700}
+.link{background:none;border:0;padding:.5rem 0;text-decoration:underline}
+progress{width:100%;height:6px;accent-color:var(--c0)}
+.row{margin-bottom:.8rem}.row div:first-child{display:flex;justify-content:space-between;font-weight:700}
+.bar{height:.8rem;border-radius:1rem;background:var(--line);overflow:hidden}.bar i{display:block;height:100%}
+.detail{background:var(--card);border-radius:1.5rem;padding:1.4rem;margin:1.2rem 0;border-left:8px solid}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+const C=[
+{n:"Clairvoyance",s:"clear seeing",d:"Your impressions tend to arrive as pictures: mental images, symbols, colours, vivid dreams and daydreams.",t:["Picture a simple object in detail for two minutes, then let it change on its own.","Keep a dream journal and note repeating images."]},
+{n:"Clairsentience",s:"clear feeling",d:"You tend to read people and places through your body and emotions, such as a heavy room or a gut twist.",t:["Before entering a room, note how you feel; check again once inside.","Ask of a strong feeling: is this mine, or did I pick it up?"]},
+{n:"Claircognizance",s:"clear knowing",d:"Answers tend to land whole, without steps in between. You just know, often before you can explain why.",t:["Write freely on one question without stopping to edit.","Log sudden certainties and check later how they turned out."]},
+{n:"Clairaudience",s:"clear hearing",d:"Your impressions tend to come as sound: words, phrases, songs or an inner voice with its own tone.",t:["Sit quietly and list every sound, then listen to what surfaces inwardly.","Notice songs that pop into your head and what their theme might be saying."]}];
+/* each question’s answers are in the order: seeing, feeling, knowing, hearing */
+const Q=[
+["When you remember someone you love, what comes first?","Their face or a scene with them","The feeling of being near them","Facts about who they are, all at once","Their voice or laugh"],
+["You walk into a house for the first time. What do you notice?","Light, colours and small visual details","A mood that settles on your body","An instant sense of what happened or who lives there","Its hum, creaks and echoes"],
+["How does a hunch usually reach you?","A flash of an image","A tug in your stomach or chest","A certainty that is simply there","A word or sentence in your mind"],
+["Your dreams are most memorable for…","Vivid scenery and symbols","Intense emotions that linger","Information you woke up knowing","Conversations, music or your name being called"],
+["Someone is lying to you. What tips you off?","You picture something that doesn’t match their story","You feel uneasy or tense","You just know, with no clear reason","Their words or tone ring false"],
+["When solving a problem, you tend to…","Visualise it or sketch it out","Go with what feels right","Find the answer arrives suddenly and complete","Talk it through, aloud or in your head"],
+["A crowded event leaves you…","Replaying images of what you saw","Drained by other people’s moods","Full of insights about people you met","Overwhelmed by the noise"],
+["Which happens to you most?","Movement or shapes at the edge of your vision","Sudden emotions that don’t seem to be yours","Knowing who is calling before you look","Hearing your name when no one spoke"],
+["Meeting someone new, you first register…","How they look, or a colour or image they evoke","How comfortable your body feels near them","Whether they can be trusted","The sound and rhythm of their voice"],
+["You learn best when…","There are diagrams or demonstrations","You can get hands-on and feel it out","You grasp the whole idea and fill in details later","Someone explains it out loud"],
+["Before a big decision, you…","Imagine each outcome like a film","Sense how each choice sits in your body","Already know the answer deep down","Listen for your inner voice"],
+["When daydreaming, your mind is mostly…","Pictures and scenes","Moods and sensations","Ideas and realisations","Dialogue and music"],
+["A friend is in trouble. How might you pick it up?","You suddenly see their face or situation","You feel a wave of worry or sadness","You think “something’s wrong” and are sure of it","A song or phrase linked to them keeps playing"],
+["At a calm moment in nature, you’re drawn to…","The patterns and colours","The sense of peace moving through you","Clear thoughts that arrive unprompted","Birdsong, wind and water"],
+["People often tell you that you…","Have a vivid imagination","Are very sensitive or empathetic","Always seem to know things","Are a great listener who catches every nuance"],
+["When you get a “sign”, it’s usually…","Something you see, like repeating numbers","A shiver, warmth or goosebumps","An immediate understanding of what it means","A lyric or overheard remark"]];
+const order=Q.map(()=>[0,1,2,3].sort(()=>Math.random()-.5));
+let i=-1,ans=[];
+const app=document.getElementById("app");
+function show(){
+ if(i<0){app.innerHTML=`<h1>Which clair is strongest in you?</h1><p>Sixteen questions to find how your intuition tends to speak: through seeing, feeling, knowing or hearing.</p><p class="soft">Choose what happens most naturally, not what you wish happened. This is a tool for self-reflection, not a scientific test of psychic ability.</p><button class="go" id="start">Start the quiz</button>`;document.getElementById("start").onclick=()=>{i=0;show()};return}
+ if(i<Q.length){
+  app.innerHTML=`<p class="soft">Question ${i+1} of ${Q.length}</p><progress max="${Q.length}" value="${i}"></progress><h2>${Q[i][0]}</h2>`+order[i].map(k=>`<button class="opt" data-k="${k}" aria-pressed="${ans[i]===k}">${Q[i][k+1]}</button>`).join("")+`<button class="link" id="back">Back</button>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;i++;show();scrollTo(0,0)});
+  document.getElementById("back").onclick=()=>{i--;show()};return}
+ const sc=C.map((c,k)=>({...c,k,v:ans.filter(a=>a===k).length})).sort((a,b)=>b.v-a.v);
+ const top=sc.filter(c=>c.v===sc[0].v);
+ const second=sc[top.length];
+ app.innerHTML=`<h1>${top.map(c=>c.n).join(" and ")}</h1><p>${top.length>1?"These tie as your strongest clairs.":"This is your dominant clair."}${top.length===1&&second&&second.v?` Your next strongest is ${second.n.toLowerCase()}.`:""}</p>`+sc.map(c=>`<div class="row"><div><span>${c.n}</span><span>${c.v} of 16</span></div><div class="bar"><i style="width:${c.v/16*100}%;background:var(--c${c.k})"></i></div></div>`).join("")+top.map(c=>`<section class="detail" style="border-color:var(--c${c.k})"><h3>${c.n}: ${c.s}</h3><p>${c.d}</p><p><b>Ways to practise</b></p>${c.t.map(t=>`<p>${t}</p>`).join("")}</section>`).join("")+`<button class="go" id="again">Take it again</button>`;
+ document.getElementById("again").onclick=()=>{i=-1;ans=[];show();scrollTo(0,0)};
+}
+show();
+</script>
+</body>
+</html>
